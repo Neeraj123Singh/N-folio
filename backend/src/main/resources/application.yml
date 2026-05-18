@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: nfolio-api
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+  cassandra:
+    contact-points: ${CASSANDRA_CONTACT_POINTS:127.0.0.1}
+    port: ${CASSANDRA_PORT:9042}
+    keyspace-name: ${CASSANDRA_KEYSPACE:nfolio}
+    local-datacenter: ${CASSANDRA_LOCAL_DC:datacenter1}
+    connection:
+      connect-timeout: 15s
+    request:
+      timeout: 15s
+    schema-action: CREATE_IF_NOT_EXISTS
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+nfolio:
+  jwt:
+    secret: ${NFOLIO_JWT_SECRET:dev-change-me-use-long-random-secret-min-256-bits}
+    expiration-ms: ${NFOLIO_JWT_EXPIRATION_MS:86400000}
+  admin:
+    username: ${NFOLIO_ADMIN_USER:admin}
+    password: ${NFOLIO_ADMIN_PASSWORD:changeme}
+  cors:
+    allowed-origins: ${NFOLIO_CORS_ORIGINS:http://localhost:4200}
+  github:
+    token: ${NFOLIO_GITHUB_TOKEN:}

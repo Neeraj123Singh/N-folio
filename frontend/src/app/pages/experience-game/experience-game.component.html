@@ -1,0 +1,31 @@
+<h1>Gamified résumé</h1>
+<p class="muted">Each role is a quest line; bullets become side missions. Data comes straight from the experience API.</p>
+
+@if (tree$ | async; as nodes) {
+  <div class="forest">
+    @for (n of nodes; track n.id) {
+      <section class="quest">
+        <div class="header">
+          <span class="xp">+{{ n.xpReward }} XP</span>
+          <h2>{{ n.title }}</h2>
+          @if (n.subtitle) {
+            <p class="sub">{{ n.subtitle }}</p>
+          }
+        </div>
+        @if (n.children.length > 0) {
+          <ul>
+            @for (c of n.children; track c.id) {
+              <li>
+                <span class="badge">+{{ c.xpReward }}</span>
+                {{ c.title }}
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+  @if (nodes.length === 0) {
+    <p class="muted">Add experience via the admin API to see quests appear.</p>
+  }
+}

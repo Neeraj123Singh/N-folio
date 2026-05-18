@@ -1,0 +1,26 @@
+<h1>Projects</h1>
+<p class="muted">Curated case studies and repos. Wire your GitHub token on the API to enrich cards automatically.</p>
+
+@if (projects$ | async; as list) {
+  <ul class="list">
+    @for (p of list; track p.slug) {
+      <li>
+        <a [routerLink]="['/projects', p.slug]">{{ p.name }}</a>
+        @if (p.summary) {
+          <p>{{ p.summary }}</p>
+        }
+        <div class="meta">
+          @if (p.githubRepo) {
+            <span>GitHub: {{ p.githubRepo }}</span>
+          }
+          @if (p.demoUrl) {
+            <a [href]="p.demoUrl" target="_blank" rel="noopener">Demo</a>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+  @if (list.length === 0) {
+    <p class="muted">No projects yet—add them from the admin API.</p>
+  }
+}

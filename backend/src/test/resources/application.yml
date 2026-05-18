@@ -1,0 +1,12 @@
+spring:
+  cassandra:
+    keyspace-name: nfolio_test
+    local-datacenter: datacenter1
+    schema-action: CREATE_IF_NOT_EXISTS
+
+nfolio:
+  jwt:
+    secret: "01234567890123456789012345678901"
+  admin:
+    username: admin
+    password: testpass

@@ -1,0 +1,36 @@
+.muted {
+  color: #aab6cb;
+  max-width: 44rem;
+}
+
+.cards {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+article {
+  padding: 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+
+  h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    color: #aab6cb;
+    line-height: 1.5;
+  }
+}
+
+.more {
+  margin-top: 0.65rem;
+  white-space: pre-wrap;
+  color: #d6deeb;
+  line-height: 1.5;
+}

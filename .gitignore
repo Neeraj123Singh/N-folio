@@ -1,0 +1,30 @@
+# Build outputs
+**/build/
+**/dist/
+**/out/
+**/.angular/
+
+# Dependencies
+**/node_modules/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Logs & env
+*.log
+.env
+.env.*
+
+# Cypress
+frontend/cypress/downloads/
+frontend/cypress/screenshots/
+frontend/cypress/videos/
+
+# CDK
+infra/cdk.out/
+
+# Gradle
+backend/.gradle/

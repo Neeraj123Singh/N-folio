@@ -1,0 +1,23 @@
+<h1>Admin login</h1>
+<p class="muted">
+  JWT is stored in <code>localStorage</code>. Pair this with future admin screens that attach <code>Authorization: Bearer …</code> to mutating calls.
+</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Username
+    <input formControlName="username" autocomplete="username" />
+  </label>
+  <label>
+    Password
+    <input type="password" formControlName="password" autocomplete="current-password" />
+  </label>
+  <button type="submit" [disabled]="form.invalid">Sign in</button>
+</form>
+
+@if (status === 'ok') {
+  <p class="ok">Token saved. Add an admin console route next.</p>
+}
+@if (status === 'bad') {
+  <p class="err">Invalid credentials (defaults: admin / changeme unless overridden).</p>
+}

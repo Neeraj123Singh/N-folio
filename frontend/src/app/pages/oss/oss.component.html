@@ -1,0 +1,18 @@
+<h1>Open source</h1>
+<p class="muted">Curated list plus live GitHub discovery on the project pages when `NFOLIO_GITHUB_TOKEN` is set.</p>
+
+@if (items$ | async; as items) {
+  <ul>
+    @for (it of items; track it.url) {
+      <li>
+        <a [href]="it.url" target="_blank" rel="noopener">{{ it.repoName }}</a>
+        @if (it.description) {
+          <p>{{ it.description }}</p>
+        }
+      </li>
+    }
+  </ul>
+  @if (items.length === 0) {
+    <p class="muted">Nothing here yet—seed OSS entries via the admin API.</p>
+  }
+}

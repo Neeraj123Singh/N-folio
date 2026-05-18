@@ -1,0 +1,169 @@
+<div class="home">
+  <section class="hero full-bleed">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Product-grade portfolio & client services</p>
+        <h1>Build in public. Ship with intent.</h1>
+        <p class="lead">
+          A production-shaped portfolio: public pages for work and impact, an admin surface for your résumé data,
+          GitHub-aware project cards, utilities visitors can use, and infrastructure ready for AWS. Designed to read
+          like a services firm site—clear offers, proof, and next steps—not a slide deck pasted into HTML.
+        </p>
+        <div class="cta">
+          <a routerLink="/projects" class="btn primary">View projects</a>
+          <a routerLink="/tools" class="btn ghost">Try tools</a>
+          <a routerLink="/contact" class="btn text">Book a conversation</a>
+        </div>
+        <div class="hero__chips">
+          @for (m of trustMarks; track m) {
+            <span class="chip">{{ m }}</span>
+          }
+        </div>
+      </div>
+      <aside class="hero__panel" aria-hidden="true">
+        <div class="panel-card panel-card--main">
+          <span class="panel-kicker">Delivery model</span>
+          <strong>Structured sprints</strong>
+          <p>Scope in writing, weekly demos, and measurable outcomes—so stakeholders stay aligned.</p>
+        </div>
+        <div class="panel-row">
+          <div class="panel-card panel-card--small">
+            <span class="panel-stat">Admin</span>
+            <span class="panel-label">Résumé data you control</span>
+          </div>
+          <div class="panel-card panel-card--small">
+            <span class="panel-stat">API</span>
+            <span class="panel-label">JWT-secured mutations</span>
+          </div>
+        </div>
+        <div class="panel-orbit"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--stats full-bleed">
+    <div class="band__inner stats">
+      @for (s of stats; track s.label) {
+        <div class="stat">
+          <span class="stat__value">{{ s.value }}</span>
+          <span class="stat__label">{{ s.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>What we deliver</h2>
+      <p class="section__lede">
+        Consulting, delivery, and technical leadership—framed for clients, not recruiters. Each block maps to work you
+        can sell, staff, and repeat.
+      </p>
+    </div>
+    <div class="offer-grid">
+      @for (o of offerings; track o.title) {
+        <article class="offer">
+          <h3>{{ o.title }}</h3>
+          <p>{{ o.body }}</p>
+        </article>
+      }
+    </div>
+    <div class="section__cta">
+      <a routerLink="/services" class="link-arrow">Explore services →</a>
+    </div>
+  </section>
+
+  <section class="band band--muted full-bleed">
+    <div class="band__inner split">
+      <div>
+        <h2>Open source that signals craft</h2>
+        <p class="muted">
+          Highlighted contributions and repositories synced from GitHub when a token is configured. Visitors see momentum,
+          not just headlines—and you keep the narrative current without redeploying copy.
+        </p>
+        <a routerLink="/opensource" class="link-arrow">See OSS →</a>
+      </div>
+      <div>
+        <h2>Utilities worth bookmarking</h2>
+        <p class="muted">
+          Lightweight tools—image compression today, document conversion when your pipeline is wired—give people a
+          reason to return and share. Pair with rate limits and scanning before you open the floodgates.
+        </p>
+        <a routerLink="/tools" class="link-arrow">Open tools →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>How engagements run</h2>
+      <p class="section__lede">
+        A predictable rhythm reduces risk: you always know what “good” looks like this week and next.
+      </p>
+    </div>
+    <ol class="process">
+      @for (p of process; track p.step) {
+        <li class="process__item">
+          <span class="process__step">{{ p.step }}</span>
+          <div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.detail }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="band band--deep full-bleed">
+    <div class="band__inner">
+      <div class="section__head section__head--tight">
+        <h2>Gamified résumé, serious storytelling</h2>
+        <p class="section__lede">
+          Turn experience bullets into unlockable nodes—great for narrative-driven landing pages and conference intros.
+          The tree is generated from the same API that powers your traditional timeline.
+        </p>
+        <a routerLink="/experience-game" class="btn ghost btn--on-dark">Play the timeline →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>Capabilities at a glance</h2>
+      <p class="section__lede">
+        A modern baseline you can extend: security-aware defaults, structured content APIs, and deployment artifacts that
+        match how teams actually ship.
+      </p>
+    </div>
+    <div class="pills">
+      @for (c of capabilities; track c) {
+        <span class="pill">{{ c }}</span>
+      }
+    </div>
+  </section>
+
+  <section class="band band--quotes full-bleed">
+    <div class="band__inner quotes">
+      @for (q of quotes; track q.quote) {
+        <figure class="quote">
+          <blockquote>“{{ q.quote }}”</blockquote>
+          <figcaption>— {{ q.attribution }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="closing__card">
+      <h2>Ready to look as credible as your work?</h2>
+      <p>
+        Swap in your voice, plug your GitHub token, seed Cassandra with real projects, and point CDK at your AWS
+        account. If you want a partner for that last mile, we should talk.
+      </p>
+      <div class="cta">
+        <a routerLink="/contact" class="btn primary">Contact</a>
+        <a routerLink="/admin/login" class="btn ghost">Admin login</a>
+      </div>
+    </div>
+  </section>
+</div>

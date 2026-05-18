@@ -1,0 +1,23 @@
+.lead {
+  color: #aab6cb;
+  max-width: 50rem;
+  line-height: 1.55;
+}
+
+.body {
+  margin-top: 1rem;
+  white-space: pre-wrap;
+  color: #d6deeb;
+  line-height: 1.6;
+}
+
+.links {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  a {
+    color: #8ab4ff;
+  }
+}

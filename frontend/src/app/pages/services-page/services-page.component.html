@@ -1,0 +1,21 @@
+<h1>Services</h1>
+<p class="muted">How we engage with teams—each block can be expanded into its own landing route later.</p>
+
+@if (services$ | async; as services) {
+  <div class="cards">
+    @for (s of services; track s.slug) {
+      <article>
+        <h2>{{ s.name }}</h2>
+        @if (s.summary) {
+          <p>{{ s.summary }}</p>
+        }
+        @if (s.description) {
+          <div class="more">{{ s.description }}</div>
+        }
+      </article>
+    }
+  </div>
+  @if (services.length === 0) {
+    <p class="muted">Add offerings from the admin API to populate this page.</p>
+  }
+}

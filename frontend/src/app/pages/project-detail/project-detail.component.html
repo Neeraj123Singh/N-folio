@@ -1,0 +1,23 @@
+@if (project$ | async; as project) {
+  @if (project) {
+    <article>
+      <h1>{{ project.name }}</h1>
+      @if (project.summary) {
+        <p class="lead">{{ project.summary }}</p>
+      }
+      @if (project.body) {
+        <div class="body">{{ project.body }}</div>
+      }
+      <div class="links">
+        @if (project.githubRepo) {
+          <span>Repo: {{ project.githubRepo }}</span>
+        }
+        @if (project.demoUrl) {
+          <a [href]="project.demoUrl" target="_blank" rel="noopener">Open demo</a>
+        }
+      </div>
+    </article>
+  } @else {
+    <p>Project not found.</p>
+  }
+}

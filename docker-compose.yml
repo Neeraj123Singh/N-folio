@@ -1,0 +1,75 @@
+# N-Folio full stack: Cassandra + Spring Boot API + Angular (nginx, /api proxied to API).
+# Usage: `docker compose up --build` then open http://localhost:3000
+services:
+  cassandra:
+    image: cassandra:5.0
+    environment:
+      JVM_OPTS: "-Xms512M -Xmx512M"
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    ports:
+      - "9042:9042"
+    # nodetool UN can appear before the CQL/native protocol (9042) accepts connections — require both.
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/cassandra/bin/nodetool status | grep -E '^UN' || exit 1; /opt/cassandra/bin/cqlsh localhost -e \"SELECT cluster_name FROM system.local LIMIT 1\"",
+        ]
+      interval: 15s
+      timeout: 30s
+      retries: 25
+      start_period: 120s
+
+  cassandra-init:
+    image: cassandra:5.0
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    # Default image ENTRYPOINT is for the Cassandra daemon; this shell does not inherit CASSANDRA_HOME on PATH.
+    environment:
+      PATH: /opt/cassandra/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        i=0
+        while [ "$$i" -lt 60 ]; do
+          if /opt/cassandra/bin/cqlsh cassandra -e "SELECT cluster_name FROM system.local LIMIT 1" >/dev/null 2>&1; then
+            break
+          fi
+          i=$$((i+1))
+          sleep 2
+        done
+        if [ "$$i" -eq 60 ]; then
+          echo "cassandra-init: CQL not reachable on cassandra:9042 after wait" >&2
+          exit 1
+        fi
+        exec /opt/cassandra/bin/cqlsh cassandra -e "CREATE KEYSPACE IF NOT EXISTS nfolio WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};"
+    restart: "no"
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      cassandra:
+        condition: service_healthy
+      cassandra-init:
+        condition: service_completed_successfully
+    environment:
+      CASSANDRA_CONTACT_POINTS: cassandra
+      CASSANDRA_PORT: "9042"
+      CASSANDRA_KEYSPACE: nfolio
+      CASSANDRA_LOCAL_DC: datacenter1
+      NFOLIO_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://localhost,http://127.0.0.1
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "3000:80"

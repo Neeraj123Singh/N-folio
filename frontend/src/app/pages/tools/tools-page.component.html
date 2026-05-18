@@ -1,0 +1,25 @@
+<h1>Visitor tools</h1>
+<p class="muted">
+  Free utilities backed by the Kotlin API. Heavy conversions should run asynchronously with quotas in production.
+</p>
+
+<section class="card">
+  <h2>Image compression</h2>
+  <p>Upload an image; the API returns a JPEG using Thumbnailator.</p>
+  <input type="file" accept="image/*" (change)="onCompress($event)" />
+  @if (compressMessage) {
+    <p class="status">{{ compressMessage }}</p>
+  }
+</section>
+
+<section class="card">
+  <h2>Document conversion</h2>
+  <p>Wire LibreOffice headless, Gotenberg, or a managed API behind these endpoints.</p>
+  <div class="row">
+    <button type="button" (click)="setDocHint('doc')">DOC → PDF (planned)</button>
+    <button type="button" (click)="setDocHint('pdf')">PDF → DOC (planned)</button>
+  </div>
+  @if (docMessage) {
+    <p class="status">{{ docMessage }}</p>
+  }
+</section>
