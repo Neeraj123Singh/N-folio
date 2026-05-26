@@ -1,0 +1,26 @@
+@if (visible) {
+  <div
+    class="welcome-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-title"
+    data-testid="welcome-banner"
+  >
+    <div class="welcome-dialog">
+      <h2 id="welcome-title">Welcome to N-Folio</h2>
+      <p>
+        Thanks for visiting. Before you explore the site, please review and accept our
+        <a routerLink="/terms" data-testid="terms-link">Terms and Conditions</a>.
+      </p>
+      <form [formGroup]="form" (ngSubmit)="accept()">
+        <label class="accept-row">
+          <input type="checkbox" formControlName="accepted" data-testid="terms-checkbox" />
+          <span>I have read and accept the Terms and Conditions</span>
+        </label>
+        <button type="submit" class="btn primary" [disabled]="form.invalid" data-testid="terms-accept">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+}

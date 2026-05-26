@@ -1,11 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { WelcomeBannerComponent } from '../../components/welcome-banner/welcome-banner.component';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, WelcomeBannerComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
